@@ -3,8 +3,16 @@ import 'dart:math';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() => runApp(const EnigmaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://aomiialtegtzbjtbcjem.supabase.co',
+    publishableKey: 'sb_publishable_uyxP115aKWXRYcpmHcVPlw_BZPjyKGl',
+  );
+  runApp(const EnigmaApp());
+}
 
 const bg = Color(0xFF070B18);
 const panel = Color(0xFF111A30);
